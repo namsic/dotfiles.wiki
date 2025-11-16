@@ -1,16 +1,16 @@
 ```sh
-gcloud compute instances create instance-20251030-114758 \
+gcloud compute instances create devbox \
     --project=namsic-develop \
     --zone=asia-northeast3-a \
     --machine-type=e2-medium \
-    --network-interface=stack-type=IPV4_ONLY,subnet=default,no-address \
+    --network-interface=address=35.216.32.213,network-tier=STANDARD,stack-type=IPV4_ONLY,subnet=default \
+    --metadata=enable-oslogin=true \
     --maintenance-policy=MIGRATE \
     --provisioning-model=STANDARD \
     --service-account=devbox@namsic-develop.iam.gserviceaccount.com \
     --scopes=https://www.googleapis.com/auth/cloud-platform \
     --tags=devbox \
-    --create-disk=auto-delete=yes,boot=yes,device-name=instance-20251030-114758,image=projects/rocky-linux-cloud/global/images/rocky-linux-10-optimized-gcp-v20251017,mode=rw,size=20,type=pd-balanced \
-    --create-disk=auto-delete=yes,device-name=disk-20251030-115900,mode=rw,name=disk-20251030-115900,size=100,type=pd-balanced \
+    --create-disk=auto-delete=yes,boot=yes,device-name=devbox,image=projects/debian-cloud/global/images/debian-12-bookworm-v20251111,mode=rw,size=64,type=pd-balanced \
     --no-shielded-secure-boot \
     --no-shielded-vtpm \
     --no-shielded-integrity-monitoring \
