@@ -1,3 +1,9 @@
+# Run a single test
+
+```sh
+mvn test -Dtest=TestCircle#xyz
+```
+
 # Use local project in maven
 
 1. Edit `pom.xml` and install
